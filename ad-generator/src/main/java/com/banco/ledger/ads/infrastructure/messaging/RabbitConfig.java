@@ -9,10 +9,7 @@ import org.springframework.amqp.support.converter.MessageConverter;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-/**
- * Declara email_queue IGUAL que email-worker y notification-router (durable, sin argumentos);
- * si se declara distinta RabbitMQ responde PRECONDITION_FAILED.
- */
+/** Declara email_queue igual que los otros servicios (si no, RabbitMQ da error). */
 @Configuration
 public class RabbitConfig {
 

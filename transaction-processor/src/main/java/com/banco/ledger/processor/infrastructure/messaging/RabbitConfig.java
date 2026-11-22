@@ -9,14 +9,7 @@ import org.springframework.amqp.support.converter.MessageConverter;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-/**
- * Topologia RabbitMQ del processor.
- *
- * transfer_commands es una Work Queue: si hay varias instancias del processor, compiten por
- * los mensajes y cada comando lo procesa UNA sola. Si un comando falla 3 veces (retry en
- * application.yml), RabbitMQ lo reenvia a transfer_commands.dlq (Dead Letter Queue) en vez de
- * descartarlo, para poder revisarlo despues.
- */
+/** Cola transfer_commands con su DLQ (los que fallan 3 veces van a la DLQ). */
 @Configuration
 public class RabbitConfig {
 

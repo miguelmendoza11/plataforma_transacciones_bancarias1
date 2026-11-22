@@ -9,10 +9,7 @@ import org.springframework.stereotype.Service;
 import java.time.Clock;
 import java.util.Objects;
 
-/**
- * Caso de uso: solicitar una transferencia (lado Command de CQRS).
- * DIP: publica a traves del puerto TransferCommandPublisher, sin conocer RabbitMQ.
- */
+/** Caso de uso: pedir una transferencia (manda el comando). */
 @Service
 public class SolicitarTransferenciaService {
 

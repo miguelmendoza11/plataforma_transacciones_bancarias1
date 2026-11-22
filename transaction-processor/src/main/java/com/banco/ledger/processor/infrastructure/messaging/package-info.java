@@ -1,4 +1,2 @@
-/**
- * Adaptadores de mensajeria: entrada por RabbitMQ (transfer_commands) y salida a Kafka (transactions_log).
- */
+/** Adaptadores: entrada por RabbitMQ y salida a Kafka. */
 package com.banco.ledger.processor.infrastructure.messaging;

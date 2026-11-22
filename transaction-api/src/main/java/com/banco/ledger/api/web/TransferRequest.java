@@ -12,11 +12,7 @@ import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.Objects;
 
-/**
- * DTO de entrada del POST /transfer: { "from_user": "A", "to_user": "B", "amount": 50, "currency": "COP" }.
- * Fail-Fast: valida en el constructor compacto y se convierte al comando de los contratos.
- * "currency" es opcional (si no viene se asume COP); una divisa no admitida se rechaza.
- */
+/** Datos que llegan en el POST /transfer. currency es opcional (COP). */
 public record TransferRequest(
         @JsonProperty("from_user") String fromUser,
         @JsonProperty("to_user") String toUser,

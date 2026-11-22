@@ -11,11 +11,7 @@ import org.springframework.stereotype.Component;
 import java.util.List;
 import java.util.Objects;
 
-/**
- * Crea las cuentas de la demo (A, B, C, D, E con $1.000.000,00) al arrancar, solo si la tabla
- * "cuentas" esta vacia. Asi se pueden lanzar los flujos del enunciado ($50 y $20.000) sin
- * cargar datos a mano, y reiniciar el servicio no duplica ni reinicia los saldos.
- */
+/** Crea las cuentas A a E con $1.000.000 si la tabla esta vacia. */
 @Component
 public class CuentasSemillaInitializer implements ApplicationRunner {
 

@@ -4,7 +4,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
-/** CORS: deja que dashboard.html (servido en :8081) haga POST /transfer desde el navegador. */
+/** CORS para que dashboard.html (puerto 8081) pueda llamar a la API. */
 @Configuration
 public class CorsConfig implements WebMvcConfigurer {
 

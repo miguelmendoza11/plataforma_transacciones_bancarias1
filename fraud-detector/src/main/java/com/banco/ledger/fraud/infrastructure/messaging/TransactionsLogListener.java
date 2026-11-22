@@ -8,7 +8,7 @@ import org.springframework.stereotype.Component;
 
 import java.util.Objects;
 
-/** Adaptador de entrada: lee el ledger (transactions_log) y delega en el caso de uso. */
+/** Lee transactions_log y llama al caso de uso. */
 @Component
 public class TransactionsLogListener {
 

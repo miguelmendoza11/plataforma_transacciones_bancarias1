@@ -11,10 +11,7 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 
-/**
- * Strategy con estado: dispara HIGH_FREQUENCY si un mismo from_user hace mas de
- * maxTransacciones dentro de la ventana de tiempo (ventana deslizante en memoria).
- */
+/** Regla: HIGH_FREQUENCY si un usuario hace muchas transferencias en poco tiempo. */
 public final class FrecuenciaAnomalaRule implements ReglaFraude {
 
     private final int maxTransacciones;

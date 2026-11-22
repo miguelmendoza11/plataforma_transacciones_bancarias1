@@ -9,10 +9,7 @@ import org.springframework.stereotype.Component;
 
 import java.util.Objects;
 
-/**
- * Adaptadores de entrada: leen los dos topics de Kafka y delegan en el caso de uso.
- * Cada listener corre en su propio hilo, por eso la vista es concurrente.
- */
+/** Listeners de los dos topics de Kafka. */
 @Component
 public class LedgerListeners {
 

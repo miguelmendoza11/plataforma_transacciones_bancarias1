@@ -1,4 +1,2 @@
-/**
- * Adaptadores del router: listener de Kafka (transactions_log) y publicador hacia email_queue.
- */
+/** Adaptadores: listener de Kafka y publicador a RabbitMQ. */
 package com.banco.ledger.notification.infrastructure;

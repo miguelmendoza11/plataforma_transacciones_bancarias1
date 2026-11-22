@@ -7,10 +7,7 @@ import org.springframework.stereotype.Component;
 import java.util.Objects;
 import java.util.Optional;
 
-/**
- * Adaptador (arquitectura hexagonal): implementa el puerto CuentaRepository con Spring Data JPA.
- * El caso de uso solo ve el puerto; esta clase es la unica que sabe que hay PostgreSQL.
- */
+/** Adaptador JPA del puerto CuentaRepository. */
 @Component
 public class JpaCuentaRepositoryAdapter implements CuentaRepository {
 
@@ -27,7 +24,7 @@ public class JpaCuentaRepositoryAdapter implements CuentaRepository {
 
     @Override
     public void guardar(CuentaBancaria cuenta) {
-        // Si la cuenta ya existe se modifica la entidad cargada, para que @Version funcione
+        // se modifica la entidad cargada para que @Version funcione
         CuentaJpaEntity entidad = repository.findById(cuenta.usuario())
                 .map(existente -> {
                     CuentaMapper.actualizar(existente, cuenta);

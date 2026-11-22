@@ -10,7 +10,7 @@ import java.math.BigDecimal;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-/** Pruebas puras del mapper de cuentas: sin base de datos ni Spring. */
+/** Pruebas de CuentaMapper. */
 class CuentaMapperTest {
 
     @Test

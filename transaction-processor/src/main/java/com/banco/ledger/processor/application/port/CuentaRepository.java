@@ -4,10 +4,7 @@ import com.banco.ledger.processor.domain.model.CuentaBancaria;
 
 import java.util.Optional;
 
-/**
- * Puerto de persistencia de cuentas (DIP). La implementacion (adaptador JPA) vive en
- * infrastructure/persistence y traduce CuentaBancaria <-> CuentaJpaEntity.
- */
+/** Puerto para buscar y guardar cuentas. */
 public interface CuentaRepository {
 
     Optional<CuentaBancaria> buscarPorUsuario(String usuario);

@@ -4,13 +4,7 @@ import com.banco.ledger.contracts.EstadoTransaccion;
 
 import java.util.Objects;
 
-/**
- * Se lanza cuando se pide al patron State una transicion que el estado actual no permite
- * (ej. completar una transaccion RECHAZADA).
- *
- * Extiende IllegalStateException porque la entrada es valida, pero la operacion no esta
- * permitida en el estado actual del objeto (Effective Java, Item 72: usar excepciones estandar).
- */
+/** Se lanza cuando el estado actual no permite la transicion. */
 public class TransicionInvalidaException extends IllegalStateException {
 
     private final String accion;

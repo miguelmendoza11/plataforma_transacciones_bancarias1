@@ -4,10 +4,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicInteger;
 
-/**
- * Catalogo inmutable de anuncios con rotacion round-robin.
- * El AtomicInteger hace que siguiente() sea seguro si lo llaman varios hilos.
- */
+/** Catalogo de anuncios que rota en orden (round-robin). */
 public final class CatalogoAnuncios {
 
     private final List<String> mensajes;

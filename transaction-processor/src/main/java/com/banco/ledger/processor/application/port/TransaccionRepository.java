@@ -3,11 +3,7 @@ package com.banco.ledger.processor.application.port;
 import com.banco.ledger.contracts.TxId;
 import com.banco.ledger.processor.domain.model.Transaccion;
 
-/**
- * Puerto de persistencia de transacciones (DIP). La implementacion (adaptador JPA) vive en
- * infrastructure/persistence y traduce Transaccion <-> TransaccionJpaEntity.
- * El caso de uso solo conoce esta interfaz, no PostgreSQL.
- */
+/** Puerto para guardar transacciones. */
 public interface TransaccionRepository {
 
     void guardar(Transaccion tx);

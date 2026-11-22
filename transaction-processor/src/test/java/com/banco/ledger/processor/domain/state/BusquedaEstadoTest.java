@@ -9,10 +9,7 @@ import org.junit.jupiter.params.provider.EnumSource;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-/**
- * Pruebas de la rehidratacion del estado desde su nombre persistido
- * (EstadoTransaccionState.desde, respaldado por un EnumMap).
- */
+/** Pruebas de EstadoTransaccionState.desde(). */
 class BusquedaEstadoTest {
 
     @ParameterizedTest(name = "desde({0}) devuelve un estado cuyo nombre es {0}")

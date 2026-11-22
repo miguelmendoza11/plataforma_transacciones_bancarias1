@@ -35,10 +35,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
-/**
- * Pruebas de orquestacion del caso de uso con Mockito (sin Spring, sin BD, sin brokers).
- * El servicio se construye a mano porque recibe una List de reglas y un Clock.
- */
+/** Pruebas del caso de uso con Mockito. */
 @ExtendWith(MockitoExtension.class)
 class ProcesarTransferenciaServiceTest {
 

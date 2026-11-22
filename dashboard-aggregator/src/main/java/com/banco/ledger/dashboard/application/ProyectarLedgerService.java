@@ -8,10 +8,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.Objects;
 
-/**
- * Caso de uso: proyectar los eventos del ledger en la vista materializada (lado Query de CQRS)
- * y difundir cada cambio. DIP: difunde por el puerto DashboardNotifier.
- */
+/** Caso de uso: actualiza la vista del dashboard con cada evento. */
 @Service
 public class ProyectarLedgerService {
 

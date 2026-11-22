@@ -6,10 +6,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-/**
- * Pruebas de dominio puro del patron State: transiciones PERMITIDAS.
- * Sin Spring, sin base de datos, sin brokers: corren en milisegundos.
- */
+/** Pruebas de las transiciones permitidas. */
 class TransicionesValidasTest {
 
     @Test

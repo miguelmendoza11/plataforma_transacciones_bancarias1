@@ -9,11 +9,7 @@ import org.springframework.amqp.support.converter.MessageConverter;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-/**
- * Topologia RabbitMQ de la API (productor de la Work Queue transfer_commands).
- * La cola se declara con los MISMOS argumentos que en transaction-processor (DLQ);
- * si no, RabbitMQ responde PRECONDITION_FAILED.
- */
+/** Declara transfer_commands con los mismos argumentos que el processor. */
 @Configuration
 public class RabbitConfig {
 

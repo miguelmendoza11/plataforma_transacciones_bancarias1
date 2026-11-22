@@ -10,11 +10,7 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 
-/**
- * Vista materializada en memoria (lado Query de CQRS). Es STATEFUL y la usan dos hilos
- * (listener de transacciones y listener de alertas), por eso todo cambio va por compute(),
- * que es atomico por tx_id.
- */
+/** Vista en memoria del dashboard. La usan dos hilos, por eso se usa compute(). */
 public final class VistaMaterializada {
 
     private final Map<TxId, TransaccionVista> vistas = new ConcurrentHashMap<>();

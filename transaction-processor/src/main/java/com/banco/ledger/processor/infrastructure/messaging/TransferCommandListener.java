@@ -8,11 +8,7 @@ import org.springframework.stereotype.Component;
 
 import java.util.Objects;
 
-/**
- * Adaptador de entrada: consume la Work Queue transfer_commands y delega en el caso de uso.
- * No tiene logica de negocio. Si el servicio lanza una excepcion, Spring AMQP reintenta
- * (3 intentos) y luego manda el mensaje a la DLQ.
- */
+/** Lee transfer_commands y llama al caso de uso. */
 @Component
 public class TransferCommandListener {
 

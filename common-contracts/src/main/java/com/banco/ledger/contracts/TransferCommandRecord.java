@@ -5,10 +5,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import java.time.Instant;
 import java.util.Objects;
 
-/**
- * Comando que viaja por RabbitMQ (cola transfer_commands):
- * "Usuario A quiere enviar $50 a Usuario B".
- */
+/** Comando que viaja por RabbitMQ (transfer_commands). */
 public record TransferCommandRecord(
         @JsonProperty("tx_id") TxId txId,
         @JsonProperty("from_user") String fromUser,

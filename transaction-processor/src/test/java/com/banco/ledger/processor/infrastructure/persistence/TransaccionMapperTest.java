@@ -13,7 +13,7 @@ import java.time.Instant;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-/** Pruebas puras del mapper de transacciones: sin base de datos ni Spring. */
+/** Pruebas de TransaccionMapper. */
 class TransaccionMapperTest {
 
     private static final Instant SOLICITADA_EN = Instant.parse("2026-11-18T11:30:00Z");

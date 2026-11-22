@@ -16,16 +16,13 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.concurrent.CopyOnWriteArraySet;
 
-/**
- * Handler de /ws/transactions: guarda las sesiones abiertas y, al conectar, envia el snapshot
- * de la vista (un mensaje por transaccion). Despues el cliente recibe solo los cambios (push).
- */
+/** Maneja /ws/transactions: al conectar manda lo que hay y luego solo los cambios. */
 @Component
 public class TransaccionesWebSocketHandler extends TextWebSocketHandler {
 
     private static final Logger log = LoggerFactory.getLogger(TransaccionesWebSocketHandler.class);
 
-    // CopyOnWriteArraySet: se recorre mucho (cada cambio) y se modifica poco (conectar/desconectar)
+    // se recorre mucho y se modifica poco
     private final Set<WebSocketSession> sesiones = new CopyOnWriteArraySet<>();
     private final VistaMaterializada vista;
     private final ObjectMapper objectMapper;
@@ -37,7 +34,7 @@ public class TransaccionesWebSocketHandler extends TextWebSocketHandler {
 
     @Override
     public void afterConnectionEstablished(WebSocketSession session) {
-        // se bloquea la sesion mientras va el snapshot: los cambios nuevos llegan despues de el
+        // se bloquea la sesion mientras se manda lo inicial
         synchronized (session) {
             sesiones.add(session);
             for (TransaccionVista transaccion : vista.snapshot()) {

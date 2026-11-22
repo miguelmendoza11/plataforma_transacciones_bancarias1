@@ -10,10 +10,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.Objects;
 
-/**
- * Adaptador de entrada REST: POST /transfer.
- * Responde 202 Accepted porque la transferencia se procesa despues, de forma asincrona.
- */
+/** POST /transfer. Responde 202 porque se procesa despues. */
 @RestController
 public class TransferController {
 

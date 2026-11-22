@@ -5,13 +5,7 @@ import com.banco.ledger.contracts.Validaciones;
 
 import java.util.Objects;
 
-/**
- * ENTIDAD RICA - protege la invariante "el saldo nunca es negativo".
- *
- * Modelo rico vs. anemico: no hay setSaldo(). El saldo solo cambia mediante los metodos
- * semanticos debitar() y acreditar(), que validan la regla de negocio antes de modificarlo.
- * La identidad es el usuario (equals/hashCode por usuario), no el saldo.
- */
+/** Clase rica: el saldo solo cambia con debitar() y acreditar(). */
 public final class CuentaBancaria {
 
     private final String usuario;
@@ -32,11 +26,7 @@ public final class CuentaBancaria {
         return new CuentaBancaria(usuario, saldo);
     }
 
-    /**
-     * Retira dinero de la cuenta.
-     *
-     * @throws FondosInsuficientesException si el saldo no alcanza
-     */
+    /** Retira dinero. Falla si no hay saldo. */
     public void debitar(MontoDinero monto) {
         Objects.requireNonNull(monto, "El monto no puede ser nulo");
         if (!tieneFondosPara(monto)) {

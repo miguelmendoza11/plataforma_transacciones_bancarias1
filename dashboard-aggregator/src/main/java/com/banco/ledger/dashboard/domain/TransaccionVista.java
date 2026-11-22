@@ -8,10 +8,7 @@ import com.banco.ledger.contracts.Validaciones;
 
 import java.util.Objects;
 
-/**
- * Modelo de lectura (lado Query de CQRS): una fila del dashboard.
- * Inmutable: marcarSospechosa() devuelve una vista nueva en estado SOSPECHOSA.
- */
+/** Fila del dashboard (modelo de lectura). */
 public record TransaccionVista(
         TxId txId,
         String fromUser,

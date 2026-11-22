@@ -2,7 +2,7 @@ package com.banco.ledger.contracts;
 
 import java.util.Objects;
 
-/** Utilidades Fail-Fast para constructores compactos. Clase no instanciable (Effective Java, Item 4). */
+/** Validaciones Fail-Fast que usan los records. */
 public final class Validaciones {
 
     private Validaciones() {

@@ -10,7 +10,7 @@ import org.springframework.transaction.support.TransactionSynchronizationManager
 
 import java.util.Objects;
 
-/** Adaptador del puerto LedgerEventPublisher: publica los eventos en transactions_log con tx_id como key. */
+/** Publica los eventos en transactions_log (key = tx_id). */
 @Component
 public class KafkaLedgerPublisher implements LedgerEventPublisher {
 
@@ -23,8 +23,7 @@ public class KafkaLedgerPublisher implements LedgerEventPublisher {
     @Override
     public void publicar(TransactionEventRecord evento) {
         Objects.requireNonNull(evento, "El evento no puede ser nulo");
-        // Se publica despues del commit para no mandar a Kafka algo que la BD revirtio (dual write).
-        // Mejora posible: patron Outbox.
+        // se publica despues del commit por si la BD hace rollback
         if (TransactionSynchronizationManager.isSynchronizationActive()) {
             TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
                 @Override

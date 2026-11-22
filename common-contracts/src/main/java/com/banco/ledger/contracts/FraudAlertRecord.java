@@ -5,7 +5,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import java.time.Instant;
 import java.util.Objects;
 
-/** Alerta publicada en Kafka (topic fraud_alerts). Ej: { "tx_id": "...", "reason": "HIGH_VALUE" }. */
+/** Alerta que se publica en fraud_alerts. */
 public record FraudAlertRecord(
         @JsonProperty("tx_id") TxId txId,
         @JsonProperty("reason") String reason,

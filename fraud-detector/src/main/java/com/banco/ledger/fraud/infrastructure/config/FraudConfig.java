@@ -12,7 +12,7 @@ import java.math.BigDecimal;
 import java.time.Clock;
 import java.time.Duration;
 
-/** Registra el reloj y las reglas de fraude con los valores de fraud.* del application.yml. */
+/** Registra el reloj y las reglas de fraude. */
 @Configuration
 public class FraudConfig {
 

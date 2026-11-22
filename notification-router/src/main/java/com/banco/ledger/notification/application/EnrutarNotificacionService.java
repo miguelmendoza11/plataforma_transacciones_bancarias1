@@ -8,10 +8,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.Objects;
 
-/**
- * Caso de uso: por cada transaccion COMPLETED arma el comando de email y lo publica.
- * DIP: depende de la Strategy DirectorioUsuarios y del puerto EmailCommandPublisher.
- */
+/** Caso de uso: crea el email de cada transaccion COMPLETED. */
 @Service
 public class EnrutarNotificacionService {
 

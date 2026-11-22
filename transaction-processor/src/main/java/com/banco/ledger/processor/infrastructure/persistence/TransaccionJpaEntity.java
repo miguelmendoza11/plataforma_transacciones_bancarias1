@@ -11,11 +11,7 @@ import jakarta.persistence.Table;
 import java.math.BigDecimal;
 import java.time.Instant;
 
-/**
- * Tabla "transacciones": historico del ledger para auditoria. Entidad JPA SEPARADA del
- * dominio (Transaccion); el estado se guarda solo por su nombre (STRING) y el dominio lo
- * rehidrata con EstadoTransaccionState.desde(...).
- */
+/** Tabla "transacciones". El estado se guarda por su nombre. */
 @Entity
 @Table(name = "transacciones")
 public class TransaccionJpaEntity {

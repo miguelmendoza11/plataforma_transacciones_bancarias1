@@ -6,11 +6,7 @@ import com.banco.ledger.processor.domain.model.Transaccion;
 
 import java.util.Objects;
 
-/**
- * Estrategia: ninguna transferencia puede superar un monto maximo.
- * El maximo se configura desde fuera (por defecto 100000), asi una transferencia de
- * $20.000 se COMPLETA y luego es el detector de fraude quien la marca como sospechosa.
- */
+/** Regla: el monto no puede pasar del maximo (100000 por defecto). */
 public record MontoMaximoPorTransaccionRule(MontoDinero maximo) implements ReglaValidacion {
 
     static final String MOTIVO = "AMOUNT_LIMIT_EXCEEDED";

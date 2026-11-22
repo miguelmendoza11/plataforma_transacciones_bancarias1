@@ -4,10 +4,7 @@ import com.banco.ledger.contracts.TransactionEventRecord;
 
 import java.util.Optional;
 
-/**
- * Patron Strategy: politicas de deteccion de fraude intercambiables.
- * Devuelve el motivo si la regla se dispara, o Optional.empty() si no.
- */
+/** Patron Strategy: regla de fraude. Devuelve el motivo si se cumple. */
 public interface ReglaFraude {
     Optional<String> evaluar(TransactionEventRecord evento);
 }

@@ -12,13 +12,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.junit.jupiter.params.provider.Arguments.arguments;
 
-/**
- * Pruebas de dominio puro del patron State: transiciones PROHIBIDAS.
- *
- * 5 estados x 4 transiciones = 20 combinaciones; 4 son validas, asi que aqui se prueban
- * las 16 restantes. Cada una debe lanzar TransicionInvalidaException (una IllegalStateException)
- * indicando el estado en el que estaba la transaccion.
- */
+/** Las 16 transiciones prohibidas deben lanzar TransicionInvalidaException. */
 class TransicionesInvalidasTest {
 
     private static final UnaryOperator<EstadoTransaccionState> INICIAR = EstadoTransaccionState::iniciarProcesamiento;

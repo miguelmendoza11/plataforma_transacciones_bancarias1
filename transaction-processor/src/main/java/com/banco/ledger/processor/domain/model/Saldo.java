@@ -6,16 +6,7 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.Objects;
 
-/**
- * VALUE OBJECT inmutable: saldo de una cuenta. Invariante: nunca es negativo.
- *
- * Existe porque {@link MontoDinero} representa el monto de una TRANSFERENCIA y por eso no
- * admite cero; un saldo, en cambio, si puede ser 0. Cada operacion devuelve un Saldo NUEVO
- * (Effective Java, Item 17: minimizar la mutabilidad), igual que BigDecimal o String.
- *
- * Misma escala (2) y redondeo (HALF_EVEN, "redondeo bancario") que MontoDinero, para que
- * las sumas y restas entre ambos sean exactas.
- */
+/** Value Object: saldo de la cuenta, nunca negativo (puede ser 0). */
 public record Saldo(BigDecimal valor) {
 
     private static final int ESCALA = 2;
@@ -48,11 +39,7 @@ public record Saldo(BigDecimal valor) {
         return new Saldo(valor.add(monto.valor()));
     }
 
-    /**
-     * Devuelve un saldo nuevo con el monto restado.
-     *
-     * @throws IllegalStateException si el resultado quedaria negativo
-     */
+    /** Resta el monto. Falla si queda negativo. */
     public Saldo menos(MontoDinero monto) {
         Objects.requireNonNull(monto, "El monto no puede ser nulo");
         if (!alcanzaPara(monto)) {

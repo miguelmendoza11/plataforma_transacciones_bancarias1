@@ -11,11 +11,7 @@ import org.springframework.context.annotation.Configuration;
 import java.math.BigDecimal;
 import java.time.Clock;
 
-/**
- * Registra como beans las piezas de dominio (Java puro, sin anotaciones de Spring).
- * Spring junta todos los beans ReglaValidacion en la List que recibe el servicio:
- * agregar una regla es agregar un @Bean aqui, sin tocar el procesador (Open/Closed).
- */
+/** Registra las reglas como beans. Para agregar una regla se agrega un @Bean aqui. */
 @Configuration
 public class ProcessorConfig {
 

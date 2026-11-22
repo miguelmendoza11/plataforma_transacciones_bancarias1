@@ -8,14 +8,7 @@ import jakarta.persistence.Version;
 
 import java.math.BigDecimal;
 
-/**
- * Tabla "cuentas". Entidad JPA SEPARADA del dominio (CuentaBancaria): el dominio no sabe que
- * existe JPA y esta clase no tiene reglas de negocio.
- *
- * {@code @Version} activa el BLOQUEO OPTIMISTA: si dos workers cargan la misma cuenta y ambos
- * intentan guardarla, el segundo UPDATE no encuentra la version esperada y Hibernate lanza
- * una excepcion en vez de pisar el saldo (evita el "doble gasto").
- */
+/** Tabla "cuentas". @Version evita que dos procesos pisen el saldo. */
 @Entity
 @Table(name = "cuentas")
 public class CuentaJpaEntity {

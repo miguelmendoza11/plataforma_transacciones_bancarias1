@@ -7,7 +7,7 @@ import com.banco.ledger.contracts.Validaciones;
 import java.time.Instant;
 import java.util.Objects;
 
-/** Entidad de dominio: alerta de fraude detectada sobre una transaccion. Inmutable y sin setters. */
+/** Alerta de fraude de una transaccion. */
 public final class AlertaFraude {
 
     private final TxId txId;

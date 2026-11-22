@@ -4,13 +4,7 @@ import com.banco.ledger.contracts.MontoDinero;
 
 import java.util.Objects;
 
-/**
- * Se lanza cuando se intenta debitar de una cuenta un monto mayor que su saldo.
- *
- * Extiende IllegalStateException: el monto es valido (MontoDinero ya garantiza que es
- * positivo), pero la operacion no esta permitida con el saldo ACTUAL de la cuenta.
- * Protege la invariante "el saldo nunca es negativo" de {@link CuentaBancaria}.
- */
+/** Se lanza cuando el saldo no alcanza. */
 public class FondosInsuficientesException extends IllegalStateException {
 
     private final String usuario;

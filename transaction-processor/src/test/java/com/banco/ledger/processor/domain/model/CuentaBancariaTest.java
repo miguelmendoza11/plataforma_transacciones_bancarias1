@@ -7,7 +7,7 @@ import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
-/** Pruebas de dominio puro de la entidad rica CuentaBancaria (sin Spring, en memoria). */
+/** Pruebas de CuentaBancaria. */
 class CuentaBancariaTest {
 
     @Test

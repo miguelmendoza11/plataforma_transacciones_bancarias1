@@ -8,10 +8,7 @@ import org.springframework.stereotype.Component;
 
 import java.util.Objects;
 
-/**
- * Adaptador de salida (puerto-adaptador): publica el comando en la Work Queue email_queue
- * usando el exchange por defecto (routing key = nombre de la cola).
- */
+/** Publica el email en email_queue. */
 @Component
 public class RabbitEmailCommandPublisher implements EmailCommandPublisher {
 

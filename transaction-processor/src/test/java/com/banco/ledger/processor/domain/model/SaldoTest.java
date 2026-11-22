@@ -9,7 +9,7 @@ import java.math.BigDecimal;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-/** Pruebas de dominio puro del Value Object Saldo (sin Spring, en memoria). */
+/** Pruebas de Saldo. */
 class SaldoTest {
 
     @Test

@@ -1,4 +1,2 @@
-/**
- * Caso de uso del puente Kafka -> RabbitMQ: solo las transacciones COMPLETED generan un email.
- */
+/** Caso de uso del router. */
 package com.banco.ledger.notification.application;

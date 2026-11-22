@@ -7,10 +7,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.Objects;
 
-/**
- * Caso de uso: toma el siguiente anuncio del catalogo y lo publica para todos los usuarios.
- * DIP: depende del puerto AnuncioPublisher; no sabe nada del reloj ni de RabbitMQ.
- */
+/** Caso de uso: publica el siguiente anuncio del catalogo. */
 @Service
 public class GenerarAnuncioService {
 

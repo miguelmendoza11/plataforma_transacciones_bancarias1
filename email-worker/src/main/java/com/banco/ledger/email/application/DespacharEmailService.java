@@ -6,10 +6,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.Objects;
 
-/**
- * Caso de uso: despachar un comando de email.
- * DIP: depende de la abstraccion EmailSender, inyectada por constructor.
- */
+/** Caso de uso: enviar un email. */
 @Service
 public class DespacharEmailService {
 

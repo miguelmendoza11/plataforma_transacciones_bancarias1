@@ -8,10 +8,7 @@ import org.springframework.stereotype.Component;
 
 import java.util.Objects;
 
-/**
- * Adaptador de salida (patron Adapter / puerto-adaptador): publica el comando en RabbitMQ.
- * Usa el exchange por defecto con routing key = nombre de la cola (Work Queue).
- */
+/** Publica el comando en RabbitMQ. */
 @Component
 public class RabbitTransferCommandPublisher implements TransferCommandPublisher {
 

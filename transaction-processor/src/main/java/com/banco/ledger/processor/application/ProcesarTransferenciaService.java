@@ -17,14 +17,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
-/**
- * Caso de uso principal ("el cerebro").
- *
- * DIP: depende solo de puertos (TransaccionRepository, CuentaRepository, LedgerEventPublisher),
- * inyectados por constructor; no conoce PostgreSQL, RabbitMQ ni Kafka.
- * STRATEGY: recibe List&lt;ReglaValidacion&gt; y aplica la primera que rechace, sin saber cuales son.
- * STATE: las transiciones las gobierna la propia Transaccion.
- */
+/** Caso de uso principal: procesa la transferencia. */
 @Service
 public class ProcesarTransferenciaService {
 
@@ -53,7 +46,7 @@ public class ProcesarTransferenciaService {
     public void procesar(TransferCommandRecord cmd) {
         Objects.requireNonNull(cmd, "El comando no puede ser nulo");
 
-        // 1. Idempotencia: RabbitMQ entrega "at-least-once", el mismo comando puede llegar dos veces
+        // 1. Idempotencia: si ya se proceso, no se repite
         if (transaccionRepository.existe(cmd.txId())) {
             log.info("Transaccion {} ya procesada, se ignora la reentrega", cmd.txId());
             return;
@@ -69,7 +62,7 @@ public class ProcesarTransferenciaService {
         if (origen.isEmpty() || destino.isEmpty()) {
             tx.rechazar(ACCOUNT_NOT_FOUND);
         } else {
-            // 4. Reglas (Strategy): la primera que no aprueba rechaza la transaccion
+            // 4. Reglas (Strategy)
             aplicarReglas(tx, origen.get(), destino.get());
         }
 

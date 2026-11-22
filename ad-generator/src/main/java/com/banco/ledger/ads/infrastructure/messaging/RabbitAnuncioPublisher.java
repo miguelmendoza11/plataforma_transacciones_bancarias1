@@ -8,7 +8,7 @@ import org.springframework.stereotype.Component;
 
 import java.util.Objects;
 
-/** Adaptador de salida (puerto-adaptador): publica el anuncio en la Work Queue email_queue. */
+/** Publica el anuncio en email_queue. */
 @Component
 public class RabbitAnuncioPublisher implements AnuncioPublisher {
 

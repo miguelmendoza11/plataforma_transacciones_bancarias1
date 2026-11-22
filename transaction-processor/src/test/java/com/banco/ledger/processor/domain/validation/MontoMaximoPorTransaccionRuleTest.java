@@ -14,7 +14,7 @@ import java.time.Instant;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
-/** Pruebas de dominio puro de la estrategia MontoMaximoPorTransaccionRule (maximo 100000). */
+/** Pruebas de MontoMaximoPorTransaccionRule. */
 class MontoMaximoPorTransaccionRuleTest {
 
     private final ReglaValidacion regla = new MontoMaximoPorTransaccionRule(MontoDinero.de("100000"));

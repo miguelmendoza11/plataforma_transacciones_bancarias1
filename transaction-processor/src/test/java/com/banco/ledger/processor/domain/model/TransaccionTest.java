@@ -14,7 +14,7 @@ import java.time.Instant;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
-/** Pruebas de dominio puro del agregado Transaccion (sin Spring, en memoria). */
+/** Pruebas de Transaccion. */
 class TransaccionTest {
 
     private static final TxId TX_ID = TxId.de("tx-1");

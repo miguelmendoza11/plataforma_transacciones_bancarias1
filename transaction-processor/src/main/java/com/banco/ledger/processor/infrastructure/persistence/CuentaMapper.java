@@ -3,12 +3,7 @@ package com.banco.ledger.processor.infrastructure.persistence;
 import com.banco.ledger.processor.domain.model.CuentaBancaria;
 import com.banco.ledger.processor.domain.model.Saldo;
 
-/**
- * Traduce CuentaBancaria (dominio) <-> CuentaJpaEntity (tabla). Mantiene el dominio libre de JPA.
- *
- * Para ACTUALIZAR se modifica la entidad ya cargada (no se crea una nueva): asi Hibernate
- * conserva la version leida y el bloqueo optimista (@Version) puede detectar conflictos.
- */
+/** Convierte CuentaBancaria <-> CuentaJpaEntity. */
 final class CuentaMapper {
 
     private CuentaMapper() {

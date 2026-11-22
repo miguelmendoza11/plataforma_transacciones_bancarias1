@@ -8,10 +8,7 @@ import org.springframework.stereotype.Component;
 import java.time.Clock;
 import java.util.Objects;
 
-/**
- * Adaptador (arquitectura hexagonal): implementa el puerto TransaccionRepository con Spring Data JPA.
- * Registra cada transaccion procesada en la tabla "transacciones" (historico para auditoria).
- */
+/** Adaptador JPA del puerto TransaccionRepository. */
 @Component
 public class JpaTransaccionRepositoryAdapter implements TransaccionRepository {
 

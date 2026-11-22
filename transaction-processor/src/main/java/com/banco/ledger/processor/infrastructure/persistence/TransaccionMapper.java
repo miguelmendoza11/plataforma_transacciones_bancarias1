@@ -6,7 +6,7 @@ import com.banco.ledger.processor.domain.model.Transaccion;
 
 import java.time.Instant;
 
-/** Traduce Transaccion (dominio) <-> TransaccionJpaEntity (tabla). Mantiene el dominio libre de JPA. */
+/** Convierte Transaccion <-> TransaccionJpaEntity. */
 final class TransaccionMapper {
 
     private TransaccionMapper() {

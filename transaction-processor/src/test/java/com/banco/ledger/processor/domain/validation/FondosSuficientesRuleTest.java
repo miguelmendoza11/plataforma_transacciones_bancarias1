@@ -13,7 +13,7 @@ import java.time.Instant;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-/** Pruebas de dominio puro de la estrategia FondosSuficientesRule. */
+/** Pruebas de FondosSuficientesRule. */
 class FondosSuficientesRuleTest {
 
     private final ReglaValidacion regla = new FondosSuficientesRule();

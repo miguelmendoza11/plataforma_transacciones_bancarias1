@@ -12,14 +12,7 @@ import java.time.Instant;
 import java.util.Objects;
 import java.util.Optional;
 
-/**
- * ENTIDAD RICA (agregado raiz) - NO es una entidad JPA.
- *
- * Sin setters: el ciclo de vida solo avanza con metodos semanticos (iniciarProcesamiento(),
- * ejecutarTransferencia(), rechazar(), marcarComoSospechosa()), que DELEGAN en el objeto
- * estado (patron State). Si la transicion no esta permitida, el estado lanza
- * TransicionInvalidaException y la Transaccion no cambia.
- */
+/** Clase rica: el estado solo cambia con sus metodos (patron State). */
 public final class Transaccion {
 
     private static final String INSUFFICIENT_FUNDS = "INSUFFICIENT_FUNDS";
@@ -61,14 +54,7 @@ public final class Transaccion {
         estado = estado.iniciarProcesamiento();
     }
 
-    /**
-     * Mueve el dinero de la cuenta origen a la cuenta destino y completa la transaccion.
-     * Primero calcula el siguiente estado: si el estado actual no permite completar,
-     * falla ANTES de mover dinero.
-     *
-     * @throws IllegalArgumentException si las cuentas no corresponden a origen/destino
-     * @throws FondosInsuficientesException si la cuenta origen no tiene saldo suficiente
-     */
+    /** Mueve el dinero y completa la transaccion. */
     public void ejecutarTransferencia(CuentaBancaria cuentaOrigen, CuentaBancaria cuentaDestino) {
         Objects.requireNonNull(cuentaOrigen, "La cuenta origen no puede ser nula");
         Objects.requireNonNull(cuentaDestino, "La cuenta destino no puede ser nula");

@@ -1,4 +1,2 @@
-/**
- * Caso de uso: toma el siguiente anuncio del catalogo y lo publica en email_queue.
- */
+/** Caso de uso de los anuncios. */
 package com.banco.ledger.ads.application;

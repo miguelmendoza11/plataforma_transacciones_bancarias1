@@ -5,10 +5,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import java.time.Instant;
 import java.util.Objects;
 
-/**
- * Evento inmutable publicado en Kafka (topic transactions_log, key = tx_id).
- * Es la fuente unica de verdad del ledger.
- */
+/** Evento que se publica en Kafka (transactions_log). */
 public record TransactionEventRecord(
         @JsonProperty("tx_id") TxId txId,
         @JsonProperty("from_user") String fromUser,

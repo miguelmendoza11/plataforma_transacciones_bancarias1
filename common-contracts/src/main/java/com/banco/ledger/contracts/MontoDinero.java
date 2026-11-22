@@ -7,11 +7,7 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.Objects;
 
-/**
- * Value Object inmutable que representa una cantidad de dinero positiva.
- * Fail-Fast: rechaza nulos, ceros y negativos en el constructor compacto.
- * (Effective Java, Item 17: minimizar la mutabilidad).
- */
+/** Value Object: monto de dinero, siempre mayor que cero. */
 public record MontoDinero(BigDecimal valor) implements Comparable<MontoDinero> {
 
     private static final int ESCALA = 2;
@@ -24,7 +20,6 @@ public record MontoDinero(BigDecimal valor) implements Comparable<MontoDinero> {
         valor = valor.setScale(ESCALA, RoundingMode.HALF_EVEN);
     }
 
-    /** Factoria estatica (Effective Java, Item 1). */
     @JsonCreator
     public static MontoDinero de(BigDecimal valor) {
         return new MontoDinero(valor);

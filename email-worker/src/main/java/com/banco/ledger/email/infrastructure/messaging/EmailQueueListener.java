@@ -8,10 +8,7 @@ import org.springframework.stereotype.Component;
 
 import java.util.Objects;
 
-/**
- * Adaptador de entrada: consume la Work Queue email_queue. Varias replicas de este
- * servicio compiten por los mensajes (cada mensaje lo procesa UNA sola replica).
- */
+/** Lee email_queue. Las replicas se reparten los mensajes. */
 @Component
 public class EmailQueueListener {
 
