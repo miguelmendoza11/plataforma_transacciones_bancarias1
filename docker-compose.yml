@@ -120,12 +120,13 @@ services:
       postgres-db: { condition: service_healthy }
       rabbitmq: { condition: service_healthy }
       kafka: { condition: service_healthy }
+    ports: ["8082:8082"]   # GET /cuentas (saldos para el dashboard)
     deploy:
       resources:
         limits:
           cpus: '1.0'
           memory: 768M
-    networks: [backend]
+    networks: [backend, frontend]
 
   fraud-detector:
     build: { context: ., dockerfile: fraud-detector/Dockerfile }

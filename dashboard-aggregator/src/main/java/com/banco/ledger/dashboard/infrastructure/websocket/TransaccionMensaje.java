@@ -13,10 +13,12 @@ public record TransaccionMensaje(
         @JsonProperty("amount") BigDecimal amount,
         @JsonProperty("status") String status,
         @JsonProperty("sospechosa") boolean sospechosa,
-        @JsonProperty("motivo_fraude") String motivoFraude) {
+        @JsonProperty("motivo_fraude") String motivoFraude,
+        @JsonProperty("motivo_rechazo") String motivoRechazo) {
 
     public static TransaccionMensaje desde(TransaccionVista vista) {
         return new TransaccionMensaje(vista.txId().valor(), vista.fromUser(), vista.toUser(),
-                vista.amount().valor(), vista.status().name(), vista.sospechosa(), vista.motivoFraude());
+                vista.amount().valor(), vista.status().name(), vista.sospechosa(), vista.motivoFraude(),
+                vista.motivoRechazo());
     }
 }

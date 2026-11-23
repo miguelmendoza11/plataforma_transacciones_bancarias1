@@ -21,6 +21,9 @@
     form input, form button { padding: .4rem .6rem; font: inherit; }
     #resultado.ok { color: #166534; }
     #resultado.error { color: #991b1b; }
+    h2 { font-size: 1.1rem; margin: 1.5rem 0 .5rem; }
+    #saldos { width: auto; min-width: 320px; }
+    #saldos-error { color: #991b1b; }
   </style>
 </head>
 <body>
@@ -34,15 +37,68 @@
     <span id="resultado"></span>
   </form>
   <datalist id="cuentas"><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></datalist>
+  <h2>Saldos</h2>
+  <table id="saldos">
+    <thead><tr><th>Cuenta</th><th>Saldo</th></tr></thead>
+    <tbody id="filas-saldos"></tbody>
+  </table>
+  <div id="saldos-error"></div>
+  <h2>Transacciones</h2>
   <table>
-    <thead><tr><th>tx_id</th><th>De</th><th>Para</th><th>Monto</th><th>Estado</th><th>Fraude</th></tr></thead>
+    <thead><tr><th>tx_id</th><th>De</th><th>Para</th><th>Monto</th><th>Estado</th><th>Motivo</th></tr></thead>
     <tbody id="filas"></tbody>
   </table>
   <script>
-    // Mensajes del backend: { tx_id, from_user, to_user, amount, status, sospechosa, motivo_fraude }
+    // Mensajes del backend: { tx_id, from_user, to_user, amount, status, sospechosa, motivo_fraude, motivo_rechazo }
     const filas = document.getElementById('filas');
     const estado = document.getElementById('estado');
     const formatoMonto = new Intl.NumberFormat('es-CO', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    // explicacion de cada codigo que manda el backend
+    const MOTIVOS = {
+      ACCOUNT_NOT_FOUND: 'la cuenta no existe',
+      INSUFFICIENT_FUNDS: 'saldo insuficiente',
+      AMOUNT_LIMIT_EXCEEDED: 'supera el monto maximo por transferencia',
+      HIGH_VALUE: 'monto alto',
+      HIGH_FREQUENCY: 'muchas transferencias seguidas'
+    };
+
+    function motivo(tx) {
+      const codigo = tx.sospechosa ? tx.motivo_fraude : tx.motivo_rechazo;
+      if (!codigo) return '';
+      return MOTIVOS[codigo] ? codigo + ' (' + MOTIVOS[codigo] + ')' : codigo;
+    }
+
+    // los saldos los da transaction-processor (8082), que es el dueno de las cuentas
+    const filasSaldos = document.getElementById('filas-saldos');
+    const saldosError = document.getElementById('saldos-error');
+    async function cargarSaldos() {
+      try {
+        const resp = await fetch('http://localhost:8082/cuentas');
+        const cuentas = await resp.json();
+        filasSaldos.innerHTML = '';
+        cuentas.forEach(c => {
+          const fila = document.createElement('tr');
+          const cuenta = document.createElement('td');
+          cuenta.textContent = c.usuario;
+          const saldo = document.createElement('td');
+          saldo.textContent = '$' + formatoMonto.format(c.saldo);
+          saldo.className = 'monto';
+          fila.append(cuenta, saldo);
+          filasSaldos.appendChild(fila);
+        });
+        saldosError.textContent = '';
+      } catch (err) {
+        saldosError.textContent = 'No se pudieron cargar los saldos (localhost:8082)';
+      }
+    }
+
+    // espera un poco para no pedir los saldos una vez por cada mensaje del snapshot
+    let pendienteSaldos;
+    function refrescarSaldos() {
+      clearTimeout(pendienteSaldos);
+      pendienteSaldos = setTimeout(cargarSaldos, 300);
+    }
 
     function pintar(tx) {
       // una fila por tx_id: si ya existe se actualiza (ej. cuando llega la alerta de fraude)
@@ -55,7 +111,7 @@
       fila.className = tx.sospechosa ? 'sospechosa' : (tx.status === 'REJECTED' ? 'rechazada' : '');
       fila.innerHTML = '';
       const celdas = [tx.tx_id, tx.from_user, tx.to_user, '$' + formatoMonto.format(tx.amount),
-                      tx.status, tx.sospechosa ? tx.motivo_fraude : ''];
+                      tx.status, motivo(tx)];
       celdas.forEach((v, i) => {
         const td = document.createElement('td');
         td.textContent = v ?? '';
@@ -67,7 +123,7 @@
     function conectar() {
       const ws = new WebSocket(`ws://${location.hostname || 'localhost'}:8081/ws/transactions`);
       ws.onopen = () => { estado.textContent = 'Conectado'; estado.className = 'conectado'; };
-      ws.onmessage = (msg) => pintar(JSON.parse(msg.data));
+      ws.onmessage = (msg) => { pintar(JSON.parse(msg.data)); refrescarSaldos(); };
       ws.onclose = () => {
         estado.textContent = 'Desconectado (reintentando...)';
         estado.className = 'desconectado';
@@ -77,6 +133,7 @@
     }
 
     conectar();
+    cargarSaldos();
 
     // el POST va a transaction-api (8080); el resultado real llega despues por el WebSocket
     const formulario = document.getElementById('formulario');

@@ -2,8 +2,10 @@ package com.banco.ledger.processor.infrastructure.persistence;
 
 import com.banco.ledger.processor.application.port.CuentaRepository;
 import com.banco.ledger.processor.domain.model.CuentaBancaria;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
@@ -20,6 +22,13 @@ public class JpaCuentaRepositoryAdapter implements CuentaRepository {
     @Override
     public Optional<CuentaBancaria> buscarPorUsuario(String usuario) {
         return repository.findById(usuario).map(CuentaMapper::toDomain);
+    }
+
+    @Override
+    public List<CuentaBancaria> listarTodas() {
+        return repository.findAll(Sort.by("usuario")).stream()
+                .map(CuentaMapper::toDomain)
+                .toList();
     }
 
     @Override

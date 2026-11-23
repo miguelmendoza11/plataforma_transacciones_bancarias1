@@ -77,6 +77,7 @@ bash scripts/demo.sh
 
 - Dashboard: http://localhost:8081/dashboard.html (la de $20.000 sale en rojo como `SOSPECHOSA`)
 - Consola RabbitMQ: http://localhost:15672 (guest / guest)
+- Saldos de las cuentas: http://localhost:8082/cuentas (el dashboard los muestra arriba de las transacciones)
 - Ver el reparto entre réplicas: `docker compose logs -f email-worker`
 - Evidencias de Sistemas Operativos: [`docs/EVIDENCIAS-SO.md`](docs/EVIDENCIAS-SO.md)
 

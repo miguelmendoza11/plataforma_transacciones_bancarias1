@@ -44,6 +44,24 @@ class TransaccionVistaTest {
         // Assert
         assertThat(vista.status()).isEqualTo(EstadoTransaccion.REJECTED);
         assertThat(vista.sospechosa()).isFalse();
+        assertThat(vista.motivoRechazo()).isEqualTo("INSUFFICIENT_FUNDS");
+    }
+
+    @Test
+    void vistaCompletadaNoLlevaMotivoDeRechazo() {
+        // Act
+        var vista = TransaccionVista.desde(evento(EstadoTransaccion.COMPLETED, null));
+
+        // Assert
+        assertThat(vista.motivoRechazo()).isNull();
+    }
+
+    @Test
+    void rechazaMotivoDeRechazoEnVistaNoRechazada() {
+        // Act + Assert
+        assertThatThrownBy(() -> new TransaccionVista(TX_ID, "A", "B", CINCUENTA,
+                EstadoTransaccion.COMPLETED, false, null, "INSUFFICIENT_FUNDS"))
+                .isInstanceOf(IllegalArgumentException.class);
     }
 
     @Test
@@ -77,7 +95,7 @@ class TransaccionVistaTest {
     void rechazaMotivoEnVistaNoSospechosa() {
         // Act + Assert
         assertThatThrownBy(() -> new TransaccionVista(TX_ID, "A", "B", CINCUENTA,
-                EstadoTransaccion.COMPLETED, false, "HIGH_VALUE"))
+                EstadoTransaccion.COMPLETED, false, "HIGH_VALUE", null))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 

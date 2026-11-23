@@ -16,7 +16,8 @@ public record TransaccionVista(
         MontoDinero amount,
         EstadoTransaccion status,
         boolean sospechosa,
-        String motivoFraude) {
+        String motivoFraude,
+        String motivoRechazo) {
 
     public TransaccionVista {
         Objects.requireNonNull(txId, "tx_id es obligatorio");
@@ -29,15 +30,20 @@ public record TransaccionVista(
         } else if (motivoFraude != null) {
             throw new IllegalArgumentException("Una transaccion no sospechosa no lleva motivo de fraude");
         }
+        if (status != EstadoTransaccion.REJECTED && motivoRechazo != null) {
+            throw new IllegalArgumentException("Solo una transaccion rechazada lleva motivo de rechazo");
+        }
     }
 
+    // el motivo de rechazo viene en el campo "reason" del evento
     public static TransaccionVista desde(TransactionEventRecord evento) {
         Objects.requireNonNull(evento, "evento no puede ser nulo");
+        String motivoRechazo = evento.status() == EstadoTransaccion.REJECTED ? evento.reason() : null;
         return new TransaccionVista(evento.txId(), evento.fromUser(), evento.toUser(),
-                evento.amount(), evento.status(), false, null);
+                evento.amount(), evento.status(), false, null, motivoRechazo);
     }
 
     public TransaccionVista marcarSospechosa(String motivo) {
-        return new TransaccionVista(txId, fromUser, toUser, amount, EstadoTransaccion.SOSPECHOSA, true, motivo);
+        return new TransaccionVista(txId, fromUser, toUser, amount, EstadoTransaccion.SOSPECHOSA, true, motivo, null);
     }
 }
